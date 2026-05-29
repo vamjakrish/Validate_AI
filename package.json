@@ -1,0 +1,16 @@
+{
+  "name": "ai-startup-validator",
+  "version": "1.0.0",
+  "description": "AI-Powered Startup Idea Validator - Full Stack MERN SaaS",
+  "private": true,
+  "scripts": {
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "install:all": "cd client && npm install && cd ../server && npm install",
+    "build:client": "cd client && npm run build",
+    "start:server": "cd server && npm start"
+  },
+  "keywords": ["startup", "ai", "validator", "mern", "saas"],
+  "author": "ValidateAI Team",
+  "license": "MIT"
+}
