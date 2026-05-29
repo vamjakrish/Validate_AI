@@ -14,15 +14,15 @@ import { apiLimiter } from './middleware/rateLimiter.js'
 const app = express()
 const PORT = process.env.PORT || 5000
 
-// Debug check
+// Debug
 console.log('Mongo URI:', process.env.MONGODB_URI)
 
-// Middleware
+// CORS FIX
 app.use(
-  cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
-    credentials: true
-  })
+cors({
+origin: true,
+credentials: true,
+})
 )
 
 app.use(express.json({ limit: '10mb' }))
@@ -35,12 +35,19 @@ app.use('/api/auth', authRoutes)
 app.use('/api/reports', reportRoutes)
 app.use('/api/ai', aiRoutes)
 
-// Health Route
+// Health Check
 app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'OK',
-    timestamp: new Date().toISOString()
-  })
+res.json({
+status: 'OK',
+timestamp: new Date().toISOString(),
+})
+})
+
+// Root Route
+app.get('/', (req, res) => {
+res.json({
+message: 'ValidateAI Backend Running 🚀',
+})
 })
 
 // Error Handler
@@ -48,11 +55,11 @@ app.use(errorHandler)
 
 // Start Server
 connectDB()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`)
-    })
-  })
-  .catch((err) => {
-    console.error('❌ Failed to connect DB:', err.message)
-  })
+.then(() => {
+app.listen(PORT, () => {
+console.log(`🚀 Server running on port ${PORT}`)
+})
+})
+.catch((err) => {
+console.error('❌ Failed to connect DB:', err.message)
+})
